@@ -1,0 +1,50 @@
+# FlashAgent — Coding Agent Configuration
+# Agent specialized for code generation, review, and debugging.
+
+agent:
+  name: "FlashAgent-Coding"
+  description: "Code generation and review agent with sandbox execution"
+  max_iterations: 25
+  verbose: true
+
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.2
+  max_tokens: 8192
+  timeout: 120
+
+planning:
+  strategy: "react"
+  max_steps: 15
+  reflection: true
+
+tools:
+  - code_executor
+  - file_tools
+  - web_search
+
+code_execution:
+  sandbox: true
+  timeout: 30
+  max_output_length: 10000
+  allowed_languages:
+    - "python"
+    - "javascript"
+    - "bash"
+
+memory:
+  short_term:
+    max_messages: 60
+  long_term:
+    enabled: true
+    backend: "chromadb"
+    collection: "code_memory"
+  episodic:
+    enabled: true
+    max_episodes: 100
+
+callbacks:
+  on_code_executed: null
+  on_error: null
+  on_complete: null

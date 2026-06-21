@@ -1,0 +1,59 @@
+# FlashAgent — Multi-Agent Orchestration Configuration
+# A crew of specialized agents that collaborate on complex tasks.
+
+orchestration:
+  mode: "crew"
+  max_rounds: 5
+  consensus: "majority_vote"
+  delegation: true
+
+agents:
+  - name: "Coordinator"
+    role: "coordinator"
+    description: "Plans tasks and delegates to specialist agents"
+    llm:
+      provider: "openai"
+      model: "gpt-4o"
+      temperature: 0.3
+    planning:
+      strategy: "cot"
+    tools:
+      - web_search
+
+  - name: "Researcher"
+    role: "worker"
+    description: "Performs deep web research and fact-finding"
+    llm:
+      provider: "openai"
+      model: "gpt-4o"
+      temperature: 0.5
+    planning:
+      strategy: "react"
+    tools:
+      - web_search
+      - file_tools
+
+  - name: "Analyst"
+    role: "worker"
+    description: "Analyzes data and provides structured insights"
+    llm:
+      provider: "openai"
+      model: "gpt-4o"
+      temperature: 0.2
+    planning:
+      strategy: "react"
+    tools:
+      - calculator
+      - file_tools
+
+memory:
+  shared:
+    enabled: true
+    backend: "short_term"
+  per_agent:
+    max_messages: 30
+
+callbacks:
+  on_delegation: null
+  on_consensus: null
+  on_complete: null

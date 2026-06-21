@@ -1,0 +1,48 @@
+# FlashAgent — Vision Agent Configuration
+# Agent specialized for visual understanding, OCR, and image analysis.
+
+agent:
+  name: "FlashAgent-Vision"
+  description: "Visual understanding agent for image analysis and OCR"
+  max_iterations: 15
+  verbose: true
+
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.4
+  max_tokens: 4096
+  timeout: 90
+
+planning:
+  strategy: "react"
+  max_steps: 8
+  reflection: true
+
+tools:
+  - vision_tools
+  - file_tools
+  - web_search
+
+vision:
+  ocr_enabled: true
+  caption_model: "gpt-4o"
+  max_image_size: 2048
+  supported_formats:
+    - "png"
+    - "jpg"
+    - "jpeg"
+    - "webp"
+    - "gif"
+
+memory:
+  short_term:
+    max_messages: 30
+  long_term:
+    enabled: true
+    backend: "chromadb"
+    collection: "vision_memory"
+
+callbacks:
+  on_image_processed: null
+  on_complete: null

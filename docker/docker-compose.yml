@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  flashagent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: flashagent
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - FLASHAGENT_LOG_LEVEL=INFO
+    volumes:
+      - ../configs:/app/configs:ro
+      - agent_data:/app/data
+    ports:
+      - "8000:8000"
+    command: ["chat", "--model", "gpt-4o"]
+    restart: unless-stopped
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: flashagent-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+
+volumes:
+  agent_data:
+  chroma_data:
