@@ -125,6 +125,7 @@ class Registry:
         from flashagent.tools.file_tools import FileReadTool, FileWriteTool
         from flashagent.tools.vision_tools import VisionTool
         from flashagent.tools.calculator import CalculatorTool
+        from flashagent.tools.browser import BrowserTool
         from flashagent.planning.react import ReActPlanner
         from flashagent.planning.cot import ChainOfThoughtPlanner
         from flashagent.planning.tree_of_thought import TreeOfThoughtPlanner
@@ -150,6 +151,7 @@ class Registry:
             "file_write": FileWriteTool,
             "vision_tools": VisionTool,
             "calculator": CalculatorTool,
+            "browser": BrowserTool,
         })
         cls.PLANNERS.update({
             "react": ReActPlanner,
