@@ -1,6 +1,5 @@
 """Tests for the core Agent class."""
 
-
 from flashagent.core.agent import Agent
 from flashagent.core.message import Conversation, Message, Role, ToolCall
 from flashagent.core.state import AgentState, AgentStatus, StateManager
