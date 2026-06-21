@@ -123,8 +123,8 @@ class VisionTool(BaseTool):
     def _fallback_ocr(self, path: Path) -> str:
         """Attempt OCR without LLM using pytesseract if available."""
         try:
-            from PIL import Image
             import pytesseract
+            from PIL import Image
             img = Image.open(path)
             return pytesseract.image_to_string(img)
         except ImportError:

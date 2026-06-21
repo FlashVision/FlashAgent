@@ -1,11 +1,11 @@
 """FlashAgent safety and guardrails modules."""
 
 from flashagent.safety.guardrails import (
-    GuardrailsEngine,
     ContentFilter,
+    GuardrailsEngine,
     PIIDetector,
-    TopicBlocker,
     RateLimiter,
+    TopicBlocker,
 )
 
 __all__ = [

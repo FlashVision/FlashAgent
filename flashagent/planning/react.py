@@ -105,7 +105,7 @@ class ReActPlanner(BasePlanner):
 
     def _parse_plan(self, task: str, content: str) -> TaskPlan:
         """Parse LLM output into a structured plan."""
-        lines = [l.strip() for l in content.split("\n") if l.strip()]
+        lines = [ln.strip() for ln in content.split("\n") if ln.strip()]
         steps = []
         step_id = 0
 

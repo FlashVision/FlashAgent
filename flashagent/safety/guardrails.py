@@ -7,7 +7,7 @@ import re
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Set
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -17,10 +17,10 @@ class GuardrailResult:
     """Result of a guardrail check."""
 
     passed: bool
-    blocked_by: Optional[str] = None
-    reason: Optional[str] = None
-    filtered_text: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    blocked_by: str | None = None
+    reason: str | None = None
+    filtered_text: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 class ContentFilter:
@@ -42,11 +42,11 @@ class ContentFilter:
     def __init__(
         self,
         min_severity: str = "high",
-        custom_patterns: Optional[List[tuple[str, str]]] = None,
-        blocked_words: Optional[Set[str]] = None,
+        custom_patterns: list[tuple[str, str]] | None = None,
+        blocked_words: set[str] | None = None,
     ) -> None:
         self.min_severity = self.SEVERITY_LEVELS.get(min_severity, 3)
-        self.patterns: List[tuple[re.Pattern, int]] = []
+        self.patterns: list[tuple[re.Pattern, int]] = []
 
         all_patterns = self.DEFAULT_BLOCKED_PATTERNS[:]
         if custom_patterns:
@@ -122,8 +122,8 @@ class PIIDetector:
 
     def __init__(
         self,
-        detect_types: Optional[List[str]] = None,
-        custom_patterns: Optional[Dict[str, str]] = None,
+        detect_types: list[str] | None = None,
+        custom_patterns: dict[str, str] | None = None,
     ) -> None:
         self.active_types = set(detect_types or self.PII_PATTERNS.keys())
 
@@ -139,7 +139,7 @@ class PIIDetector:
         Returns:
             GuardrailResult with metadata listing found PII types.
         """
-        found: Dict[str, List[str]] = {}
+        found: dict[str, list[str]] = {}
         for pii_type in self.active_types:
             pattern = self.PII_PATTERNS.get(pii_type)
             if pattern:
@@ -170,10 +170,10 @@ class TopicBlocker:
 
     def __init__(
         self,
-        blocked_topics: Optional[List[str]] = None,
-        keyword_map: Optional[Dict[str, List[str]]] = None,
+        blocked_topics: list[str] | None = None,
+        keyword_map: dict[str, list[str]] | None = None,
     ) -> None:
-        self.blocked_topics: Dict[str, List[str]] = {}
+        self.blocked_topics: dict[str, list[str]] = {}
         if blocked_topics:
             for topic in blocked_topics:
                 self.blocked_topics[topic] = [topic.lower()]
@@ -194,7 +194,7 @@ class TopicBlocker:
                     )
         return GuardrailResult(passed=True)
 
-    def add_topic(self, topic: str, keywords: Optional[List[str]] = None) -> None:
+    def add_topic(self, topic: str, keywords: list[str] | None = None) -> None:
         kw = [k.lower() for k in (keywords or [topic])]
         self.blocked_topics[topic] = kw
 
@@ -214,9 +214,9 @@ class RateLimiter:
         self.max_rpm = max_requests_per_minute
         self.max_tpm = max_tokens_per_minute
         self.max_user_rpm = max_requests_per_user_per_minute
-        self._global_requests: List[float] = []
-        self._global_tokens: List[tuple[float, int]] = []
-        self._user_requests: Dict[str, List[float]] = defaultdict(list)
+        self._global_requests: list[float] = []
+        self._global_tokens: list[tuple[float, int]] = []
+        self._user_requests: dict[str, list[float]] = defaultdict(list)
 
     def check(self, user_id: str = "default", token_count: int = 0) -> GuardrailResult:
         """Check if a request is within rate limits."""
@@ -268,10 +268,10 @@ class GuardrailsEngine:
 
     def __init__(
         self,
-        content_filter: Optional[ContentFilter] = None,
-        pii_detector: Optional[PIIDetector] = None,
-        topic_blocker: Optional[TopicBlocker] = None,
-        rate_limiter: Optional[RateLimiter] = None,
+        content_filter: ContentFilter | None = None,
+        pii_detector: PIIDetector | None = None,
+        topic_blocker: TopicBlocker | None = None,
+        rate_limiter: RateLimiter | None = None,
         block_on_pii: bool = True,
         redact_pii_in_output: bool = True,
     ) -> None:

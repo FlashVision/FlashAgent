@@ -7,8 +7,8 @@ from typing import Any
 from flashagent.core.agent import Agent
 from flashagent.memory.short_term import ShortTermMemory
 from flashagent.planning.react import ReActPlanner
-from flashagent.tools.vision_tools import VisionTool
 from flashagent.tools.file_tools import FileReadTool
+from flashagent.tools.vision_tools import VisionTool
 
 VISION_SYSTEM_PROMPT = """You are a vision agent specialized in visual understanding and image analysis.
 

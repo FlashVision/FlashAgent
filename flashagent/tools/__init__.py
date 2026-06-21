@@ -1,10 +1,10 @@
 from flashagent.tools.base import BaseTool, Tool
-from flashagent.tools.web_search import WebSearchTool
+from flashagent.tools.browser import BrowserTool
+from flashagent.tools.calculator import CalculatorTool
 from flashagent.tools.code_executor import CodeExecutorTool
 from flashagent.tools.file_tools import FileReadTool, FileWriteTool
 from flashagent.tools.vision_tools import VisionTool
-from flashagent.tools.calculator import CalculatorTool
-from flashagent.tools.browser import BrowserTool
+from flashagent.tools.web_search import WebSearchTool
 
 __all__ = [
     "BaseTool",

@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-import os
 import logging
-from typing import Any, AsyncIterator
+import os
+from collections.abc import AsyncIterator
+from typing import Any
 
 from flashagent.llm.base import BaseLLM
 

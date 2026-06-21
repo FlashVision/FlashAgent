@@ -1,9 +1,8 @@
 """Tests for the tools module."""
 
-import pytest
 import asyncio
 
-from flashagent.tools.base import BaseTool, Tool
+from flashagent.tools.base import Tool
 from flashagent.tools.calculator import CalculatorTool
 from flashagent.tools.file_tools import FileReadTool, FileWriteTool
 

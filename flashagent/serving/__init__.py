@@ -1,5 +1,5 @@
 """FlashAgent serving modules."""
 
-from flashagent.serving.api import create_app, AgentServer
+from flashagent.serving.api import AgentServer, create_app
 
 __all__ = ["create_app", "AgentServer"]

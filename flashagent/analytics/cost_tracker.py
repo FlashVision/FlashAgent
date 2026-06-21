@@ -6,7 +6,7 @@ import logging
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +59,7 @@ class CostTracker:
     - Usage history and reporting
     """
 
-    MODEL_PRICING: Dict[str, Dict[str, float]] = {
+    MODEL_PRICING: dict[str, dict[str, float]] = {
         "gpt-4o": {"input": 2.50, "output": 10.00},
         "gpt-4o-mini": {"input": 0.15, "output": 0.60},
         "gpt-4-turbo": {"input": 10.00, "output": 30.00},
@@ -78,20 +78,20 @@ class CostTracker:
 
     def __init__(
         self,
-        budget_limit: Optional[float] = None,
+        budget_limit: float | None = None,
         warning_threshold: float = 0.8,
-        session_id: Optional[str] = None,
+        session_id: str | None = None,
     ) -> None:
         self.budget_limit = budget_limit
         self.warning_threshold = warning_threshold
         self.session_id = session_id or f"session_{int(time.time())}"
 
-        self._usage_history: List[TokenUsage] = []
-        self._model_totals: Dict[str, Dict[str, int]] = defaultdict(
+        self._usage_history: list[TokenUsage] = []
+        self._model_totals: dict[str, dict[str, int]] = defaultdict(
             lambda: {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "calls": 0}
         )
         self._total_cost: float = 0.0
-        self._alerts: List[BudgetAlert] = []
+        self._alerts: list[BudgetAlert] = []
         self._warning_sent = False
         self._budget_exceeded = False
 
@@ -100,7 +100,7 @@ class CostTracker:
         model: str,
         prompt_tokens: int,
         completion_tokens: int,
-        total_tokens: Optional[int] = None,
+        total_tokens: int | None = None,
     ) -> TokenUsage:
         """Record token usage for an API call.
 
@@ -197,16 +197,16 @@ class CostTracker:
         return len(self._usage_history)
 
     @property
-    def remaining_budget(self) -> Optional[float]:
+    def remaining_budget(self) -> float | None:
         if self.budget_limit is None:
             return None
         return max(0, self.budget_limit - self._total_cost)
 
     @property
-    def alerts(self) -> List[BudgetAlert]:
+    def alerts(self) -> list[BudgetAlert]:
         return self._alerts
 
-    def get_model_summary(self) -> Dict[str, Dict[str, Any]]:
+    def get_model_summary(self) -> dict[str, dict[str, Any]]:
         """Get per-model usage summary."""
         summary = {}
         for model, totals in self._model_totals.items():

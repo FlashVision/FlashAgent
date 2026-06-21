@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import sys
-from pathlib import Path
 
 
 def get_version() -> str:
@@ -79,10 +78,10 @@ def cmd_run(args: argparse.Namespace) -> None:
     Registry._register_defaults()
 
     if args.config:
-        config = load_config(args.config)
+        load_config(args.config)
         print(f"Loaded config: {args.config}")
     else:
-        config = None
+        pass
 
     task = args.task
     if not task:
@@ -146,13 +145,13 @@ def cmd_benchmark(args: argparse.Namespace) -> None:
 
     report = asyncio.run(bench.run(agent))
 
-    print(f"\nResults:")
+    print("\nResults:")
     print(f"  Total tasks:    {report.total_tasks}")
     print(f"  Completed:      {report.completed}")
     print(f"  Correct:        {report.correct}")
     print(f"  Accuracy:       {report.accuracy:.1%}")
     print(f"  Avg latency:    {report.avg_latency_ms:.0f}ms")
-    print(f"\nBy category:")
+    print("\nBy category:")
     for cat, stats in report.by_category.items():
         print(f"  {cat}: {stats.get('correct', 0)}/{stats.get('total', 0)}")
 

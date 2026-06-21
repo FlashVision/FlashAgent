@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any, Dict, List, Optional
-from urllib.parse import urljoin, urlparse
+from typing import Any
+from urllib.parse import urljoin
 
 from flashagent.tools.base import BaseTool
 
@@ -50,7 +50,7 @@ class BrowserTool(BaseTool):
     def __init__(
         self,
         timeout: float = 30.0,
-        user_agent: Optional[str] = None,
+        user_agent: str | None = None,
         max_content_length: int = 50_000,
     ) -> None:
         self.timeout = timeout
@@ -58,15 +58,15 @@ class BrowserTool(BaseTool):
             "Mozilla/5.0 (FlashAgent/1.0; +https://github.com/flashvision)"
         )
         self.max_content_length = max_content_length
-        self._session_cookies: Dict[str, str] = {}
+        self._session_cookies: dict[str, str] = {}
 
     async def execute(
         self,
         action: str = "fetch",
         url: str = "",
-        selector: Optional[str] = None,
-        form_data: Optional[Dict[str, str]] = None,
-        query: Optional[str] = None,
+        selector: str | None = None,
+        form_data: dict[str, str] | None = None,
+        query: str | None = None,
         **kwargs: Any,
     ) -> str:
         if action == "fetch":
@@ -109,7 +109,7 @@ class BrowserTool(BaseTool):
         except Exception as e:
             return f"Error fetching {url}: {e}"
 
-    async def _extract_text(self, url: str, selector: Optional[str]) -> str:
+    async def _extract_text(self, url: str, selector: str | None) -> str:
         """Extract text from specific elements using CSS selectors."""
         try:
             import httpx
@@ -140,7 +140,7 @@ class BrowserTool(BaseTool):
         except Exception as e:
             return f"Error extracting text from {url}: {e}"
 
-    async def _extract_links(self, url: str, selector: Optional[str]) -> str:
+    async def _extract_links(self, url: str, selector: str | None) -> str:
         """Extract links from a page."""
         try:
             import httpx
@@ -176,7 +176,7 @@ class BrowserTool(BaseTool):
         except Exception as e:
             return f"Error extracting links from {url}: {e}"
 
-    async def _fill_form(self, url: str, form_data: Dict[str, str]) -> str:
+    async def _fill_form(self, url: str, form_data: dict[str, str]) -> str:
         """Submit form data to a URL via POST."""
         try:
             import httpx

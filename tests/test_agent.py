@@ -1,10 +1,8 @@
 """Tests for the core Agent class."""
 
-import pytest
-import asyncio
 
-from flashagent.core.agent import Agent, LLMResponse
-from flashagent.core.message import Message, Conversation, Role, ToolCall
+from flashagent.core.agent import Agent
+from flashagent.core.message import Conversation, Message, Role, ToolCall
 from flashagent.core.state import AgentState, AgentStatus, StateManager
 from flashagent.tools.calculator import CalculatorTool
 

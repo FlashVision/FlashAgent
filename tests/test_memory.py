@@ -1,11 +1,9 @@
 """Tests for the memory module."""
 
-import pytest
-import asyncio
 
-from flashagent.memory.short_term import ShortTermMemory
+from flashagent.memory.episodic import EpisodicMemory
 from flashagent.memory.long_term import LongTermMemory
-from flashagent.memory.episodic import EpisodicMemory, Episode
+from flashagent.memory.short_term import ShortTermMemory
 
 
 class TestShortTermMemory:

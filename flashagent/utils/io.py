@@ -14,7 +14,7 @@ def load_yaml(path: str | Path) -> dict[str, Any]:
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"YAML file not found: {path}")
-    with open(path, "r") as f:
+    with open(path) as f:
         return yaml.safe_load(f) or {}
 
 
@@ -31,7 +31,7 @@ def load_json(path: str | Path) -> dict[str, Any]:
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"JSON file not found: {path}")
-    with open(path, "r") as f:
+    with open(path) as f:
         return json.load(f)
 
 

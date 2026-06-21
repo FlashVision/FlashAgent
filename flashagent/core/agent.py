@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import field
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from flashagent.core.loop import AgentLoop
-from flashagent.core.message import Conversation, Message, Role, ToolCall
+from flashagent.core.message import Conversation, Message, ToolCall
 from flashagent.core.state import AgentState, StateManager
 
 logger = logging.getLogger(__name__)

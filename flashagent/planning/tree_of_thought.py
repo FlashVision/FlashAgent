@@ -163,7 +163,7 @@ class TreeOfThoughtPlanner(BasePlanner):
 
     def _branch_to_plan(self, task: str, node: ThoughtNode) -> TaskPlan:
         """Convert a thought branch into an actionable plan."""
-        lines = [l.strip() for l in node.content.split("\n") if l.strip()]
+        lines = [ln.strip() for ln in node.content.split("\n") if ln.strip()]
         steps = []
         step_id = 0
 

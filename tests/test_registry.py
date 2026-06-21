@@ -3,8 +3,6 @@
 import pytest
 
 from flashagent.registry import Registry
-from flashagent.core.agent import Agent
-from flashagent.tools.calculator import CalculatorTool
 
 
 class TestRegistry:

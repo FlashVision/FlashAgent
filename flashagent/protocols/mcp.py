@@ -12,7 +12,7 @@ import logging
 import subprocess
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, AsyncIterator, Dict, List, Optional
+from typing import Any
 
 from flashagent.tools.base import BaseTool
 
@@ -27,7 +27,7 @@ class MCPToolSchema:
 
     name: str
     description: str = ""
-    input_schema: Dict[str, Any] = field(default_factory=dict)
+    input_schema: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -44,7 +44,7 @@ class JSONRPCMessage:
     """JSON-RPC 2.0 message builder."""
 
     @staticmethod
-    def request(method: str, params: Any = None, id: Optional[str] = None) -> dict:
+    def request(method: str, params: Any = None, id: str | None = None) -> dict:
         msg: dict = {"jsonrpc": JSONRPC_VERSION, "method": method}
         if params is not None:
             msg["params"] = params
@@ -65,12 +65,12 @@ class JSONRPCMessage:
 class StdioTransport:
     """MCP stdio transport: communicates with server via stdin/stdout."""
 
-    def __init__(self, command: List[str], env: Optional[Dict[str, str]] = None) -> None:
+    def __init__(self, command: list[str], env: dict[str, str] | None = None) -> None:
         self.command = command
         self.env = env
-        self._process: Optional[subprocess.Popen] = None
-        self._reader_task: Optional[asyncio.Task] = None
-        self._pending: Dict[str, asyncio.Future] = {}
+        self._process: subprocess.Popen | None = None
+        self._reader_task: asyncio.Task | None = None
+        self._pending: dict[str, asyncio.Future] = {}
         self._lock = asyncio.Lock()
 
     async def start(self) -> None:
@@ -83,7 +83,7 @@ class StdioTransport:
         )
         logger.info(f"Started MCP server: {' '.join(self.command)} (pid={self._process.pid})")
 
-    async def send(self, message: dict) -> Optional[dict]:
+    async def send(self, message: dict) -> dict | None:
         if self._process is None or self._process.stdin is None:
             raise RuntimeError("Transport not started")
 
@@ -97,7 +97,7 @@ class StdioTransport:
 
         return await self._read_response(msg_id)
 
-    async def _read_response(self, msg_id: str, timeout: float = 30.0) -> Optional[dict]:
+    async def _read_response(self, msg_id: str, timeout: float = 30.0) -> dict | None:
         if self._process is None or self._process.stdout is None:
             return None
 
@@ -130,14 +130,14 @@ class StdioTransport:
 class SSETransport:
     """MCP SSE (Server-Sent Events) transport over HTTP."""
 
-    def __init__(self, url: str, headers: Optional[Dict[str, str]] = None) -> None:
+    def __init__(self, url: str, headers: dict[str, str] | None = None) -> None:
         self.url = url.rstrip("/")
         self.headers = headers or {}
 
     async def start(self) -> None:
         logger.info(f"SSE transport ready: {self.url}")
 
-    async def send(self, message: dict) -> Optional[dict]:
+    async def send(self, message: dict) -> dict | None:
         try:
             import httpx
         except ImportError:
@@ -176,16 +176,16 @@ class MCPClient:
 
     def __init__(self, transport: StdioTransport | SSETransport) -> None:
         self.transport = transport
-        self._tools: List[MCPToolSchema] = []
-        self._resources: List[MCPResource] = []
-        self._server_info: Dict[str, Any] = {}
+        self._tools: list[MCPToolSchema] = []
+        self._resources: list[MCPResource] = []
+        self._server_info: dict[str, Any] = {}
         self._connected = False
 
     @classmethod
     def stdio(
         cls,
-        command: List[str],
-        env: Optional[Dict[str, str]] = None,
+        command: list[str],
+        env: dict[str, str] | None = None,
     ) -> MCPClient:
         """Create an MCP client using stdio transport."""
         return cls(StdioTransport(command, env))
@@ -194,12 +194,12 @@ class MCPClient:
     def sse(
         cls,
         url: str,
-        headers: Optional[Dict[str, str]] = None,
+        headers: dict[str, str] | None = None,
     ) -> MCPClient:
         """Create an MCP client using SSE transport."""
         return cls(SSETransport(url, headers))
 
-    async def connect(self) -> Dict[str, Any]:
+    async def connect(self) -> dict[str, Any]:
         """Initialize connection and perform MCP handshake."""
         await self.transport.start()
 
@@ -227,7 +227,7 @@ class MCPClient:
         logger.info(f"MCP connected: {self._server_info.get('serverInfo', {}).get('name', 'unknown')}")
         return self._server_info
 
-    async def list_tools(self) -> List[MCPToolSchema]:
+    async def list_tools(self) -> list[MCPToolSchema]:
         """Discover available tools from the MCP server."""
         msg = JSONRPCMessage.request("tools/list")
         response = await self.transport.send(msg)
@@ -275,7 +275,7 @@ class MCPClient:
                 texts.append(str(part))
         return "\n".join(texts) if texts else json.dumps(result)
 
-    async def list_resources(self) -> List[MCPResource]:
+    async def list_resources(self) -> list[MCPResource]:
         """List available resources from the MCP server."""
         msg = JSONRPCMessage.request("resources/list")
         response = await self.transport.send(msg)
@@ -308,7 +308,7 @@ class MCPClient:
             await self.transport.close()
             self._connected = False
 
-    def get_tools_as_schemas(self) -> List[Dict[str, Any]]:
+    def get_tools_as_schemas(self) -> list[dict[str, Any]]:
         """Convert discovered tools to OpenAI function-calling schema format."""
         schemas = []
         for tool in self._tools:
@@ -324,7 +324,7 @@ class MCPClient:
         return self._connected
 
     @property
-    def server_info(self) -> Dict[str, Any]:
+    def server_info(self) -> dict[str, Any]:
         return self._server_info
 
 

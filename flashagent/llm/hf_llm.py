@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, AsyncIterator
+from collections.abc import AsyncIterator
+from typing import Any
 
 from flashagent.llm.base import BaseLLM
 
@@ -31,7 +32,7 @@ class HuggingFaceLLM(BaseLLM):
         if self._pipeline is None:
             try:
                 import torch
-                from transformers import pipeline, AutoTokenizer, AutoModelForCausalLM
+                from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
             except ImportError:
                 raise ImportError(
                     "transformers and torch required. Install with: pip install flashagent"

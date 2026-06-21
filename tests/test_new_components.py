@@ -1,9 +1,7 @@
 """Tests for new FlashAgent P0 components."""
 
+
 import pytest
-import asyncio
-import json
-import time
 
 
 class TestMCPProtocol:
@@ -40,7 +38,7 @@ class TestMCPProtocol:
         assert not client.is_connected
 
     def test_mcp_tool_adapter(self):
-        from flashagent.protocols.mcp import MCPTool, MCPToolSchema, MCPClient
+        from flashagent.protocols.mcp import MCPClient, MCPTool, MCPToolSchema
         schema = MCPToolSchema(name="test_tool", description="A test tool")
         client = MCPClient.stdio(["echo"])
         tool = MCPTool(client, schema)

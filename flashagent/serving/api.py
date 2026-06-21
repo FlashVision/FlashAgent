@@ -7,7 +7,8 @@ import json
 import logging
 import time
 import uuid
-from typing import Any, AsyncIterator, Dict, List, Optional
+from collections.abc import AsyncIterator
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +18,7 @@ def create_app(
     title: str = "FlashAgent API",
     version: str = "1.0.0",
     enable_cors: bool = True,
-    api_key: Optional[str] = None,
+    api_key: str | None = None,
 ) -> Any:
     """Create a FastAPI application for serving a FlashAgent.
 
@@ -32,9 +33,9 @@ def create_app(
         FastAPI application instance.
     """
     try:
-        from fastapi import FastAPI, HTTPException, Request, Depends
-        from fastapi.responses import StreamingResponse, JSONResponse
+        from fastapi import Depends, FastAPI, HTTPException, Request
         from fastapi.middleware.cors import CORSMiddleware
+        from fastapi.responses import StreamingResponse  # noqa: F401
         from pydantic import BaseModel, Field
     except ImportError:
         raise ImportError(
@@ -53,7 +54,7 @@ def create_app(
             allow_headers=["*"],
         )
 
-    _state: Dict[str, Any] = {
+    _state: dict[str, Any] = {
         "agent": agent,
         "sessions": {},
         "request_count": 0,
@@ -65,20 +66,20 @@ def create_app(
         content: str
 
     class ChatRequest(BaseModel):
-        messages: List[ChatMessage]
+        messages: list[ChatMessage]
         stream: bool = False
         max_tokens: int = 4096
         temperature: float = 0.7
-        session_id: Optional[str] = None
-        tools: Optional[List[Dict[str, Any]]] = None
+        session_id: str | None = None
+        tools: list[dict[str, Any]] | None = None
 
     class ChatResponse(BaseModel):
         id: str
         content: str
         role: str = "assistant"
         session_id: str
-        usage: Dict[str, int] = Field(default_factory=dict)
-        tool_calls: Optional[List[Dict[str, Any]]] = None
+        usage: dict[str, int] = Field(default_factory=dict)
+        tool_calls: list[dict[str, Any]] | None = None
 
     class HealthResponse(BaseModel):
         status: str
@@ -269,7 +270,7 @@ class AgentServer:
         agent: Any,
         host: str = "0.0.0.0",
         port: int = 8000,
-        api_key: Optional[str] = None,
+        api_key: str | None = None,
         title: str = "FlashAgent API",
     ) -> None:
         self.agent = agent

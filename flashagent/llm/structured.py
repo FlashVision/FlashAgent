@@ -5,9 +5,9 @@ and regex-constrained generation for FlashAgent LLMs.
 from __future__ import annotations
 
 import json
-import re
 import logging
-from typing import Any, Dict, List, Optional, Type, TypeVar, Union
+import re
+from typing import Any, TypeVar
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,7 @@ class JSONSchemaValidator:
 
     PRIMITIVES = {"string", "number", "integer", "boolean", "null"}
 
-    def __init__(self, schema: Dict[str, Any]) -> None:
+    def __init__(self, schema: dict[str, Any]) -> None:
         self.schema = schema
 
     def validate(self, data: Any) -> tuple[bool, list[str]]:
@@ -33,7 +33,7 @@ class JSONSchemaValidator:
         return len(errors) == 0, errors
 
     def _validate_node(
-        self, data: Any, schema: Dict[str, Any], path: str, errors: list[str],
+        self, data: Any, schema: dict[str, Any], path: str, errors: list[str],
     ) -> None:
         schema_type = schema.get("type")
 
@@ -96,7 +96,7 @@ class PydanticOutputParser:
         self.model_class = model_class
         self._schema = self._get_schema()
 
-    def _get_schema(self) -> Dict[str, Any]:
+    def _get_schema(self) -> dict[str, Any]:
         if hasattr(self.model_class, "model_json_schema"):
             return self.model_class.model_json_schema()
         if hasattr(self.model_class, "schema"):
@@ -193,12 +193,12 @@ class RegexConstrainedGenerator:
         """Check if text matches the constraint pattern."""
         return bool(self._compiled.fullmatch(text.strip()))
 
-    def extract(self, text: str) -> Optional[str]:
+    def extract(self, text: str) -> str | None:
         """Extract the first matching substring."""
         match = self._compiled.search(text)
         return match.group(0) if match else None
 
-    def extract_all(self, text: str) -> List[str]:
+    def extract_all(self, text: str) -> list[str]:
         """Extract all matching substrings."""
         return self._compiled.findall(text)
 
@@ -216,16 +216,16 @@ class StructuredOutputHandler:
 
     def __init__(
         self,
-        schema: Optional[Dict[str, Any]] = None,
-        pydantic_model: Optional[Any] = None,
-        regex_pattern: Optional[str] = None,
+        schema: dict[str, Any] | None = None,
+        pydantic_model: Any | None = None,
+        regex_pattern: str | None = None,
     ) -> None:
         self._validator = JSONSchemaValidator(schema) if schema else None
         self._pydantic_parser = PydanticOutputParser(pydantic_model) if pydantic_model else None
         self._regex = RegexConstrainedGenerator(regex_pattern) if regex_pattern else None
         self._schema = schema
 
-    def parse(self, text: str) -> Dict[str, Any]:
+    def parse(self, text: str) -> dict[str, Any]:
         """Parse and validate LLM output text.
 
         Returns dict with 'data' (parsed output) and 'valid' (bool).
