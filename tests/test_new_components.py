@@ -257,6 +257,10 @@ class TestCostTracker:
         assert tracker.total_cost == 0.0
 
 
+@pytest.mark.skipif(
+    not __import__("importlib").util.find_spec("fastapi"),
+    reason="fastapi not installed",
+)
 class TestRESTAPIServing:
     def test_create_app(self):
         from flashagent.serving.api import create_app

@@ -748,6 +748,10 @@ class TestCostTrackerComprehensive:
 # ---------------------------------------------------------------------------
 # 12. REST API Serving
 # ---------------------------------------------------------------------------
+@pytest.mark.skipif(
+    not __import__("importlib").util.find_spec("fastapi"),
+    reason="fastapi not installed",
+)
 class TestServingComprehensive:
     def test_create_app(self):
         from flashagent.serving.api import create_app
