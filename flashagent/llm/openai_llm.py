@@ -59,7 +59,7 @@ class OpenAILLM(BaseLLM):
         response = await client.chat.completions.create(**request_kwargs)
         return self._parse_response(response)
 
-    async def stream(self, messages: list[dict[str, Any]],
+    async def stream(self, messages: list[dict[str, Any]],  # type: ignore[override]
                      tools: list[dict[str, Any]] | None = None,
                      **kwargs: Any) -> AsyncIterator[dict[str, Any]]:
         client = self._get_client()

@@ -214,7 +214,7 @@ async def _run_agent(agent: Any, message: str) -> str:
         result = str(agent)
 
     if isinstance(result, dict):
-        return result.get("response", result.get("content", json.dumps(result)))
+        return result.get("response", result.get("content", json.dumps(result)))  # type: ignore[return-value]
     return str(result)
 
 
