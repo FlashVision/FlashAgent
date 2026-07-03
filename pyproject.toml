@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-    {name = "Gaurav14cs17", email = "gaurav14cs17@gmail.com"},
+    {name = "FlashVision", email = "flashvision.ai@gmail.com"},
 ]
 keywords = ["agents", "multi-agent", "llm", "tool-calling", "orchestration", "planning", "memory"]
 classifiers = [
@@ -57,10 +57,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Gaurav14cs17/FlashVision"
-Documentation = "https://github.com/Gaurav14cs17/FlashVision/tree/main/FlashAgent/docs"
-Repository = "https://github.com/Gaurav14cs17/FlashVision"
-Issues = "https://github.com/Gaurav14cs17/FlashVision/issues"
+Homepage = "https://github.com/FlashVision/FlashVision"
+Documentation = "https://github.com/FlashVision/FlashVision/tree/main/FlashAgent/docs"
+Repository = "https://github.com/FlashVision/FlashVision"
+Issues = "https://github.com/FlashVision/FlashVision/issues"
 
 [project.scripts]
 flashagent = "flashagent.cli:main"

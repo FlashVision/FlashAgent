@@ -1,6 +1,6 @@
 FROM python:3.11-slim AS base
 
-LABEL maintainer="Gaurav14cs17"
+LABEL maintainer="FlashVision"
 LABEL description="FlashAgent — Production-grade Agentic AI Framework"
 
 ENV PYTHONUNBUFFERED=1 \

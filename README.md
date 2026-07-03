@@ -5,18 +5,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Gaurav14cs17/FlashVision/actions"><img src="https://img.shields.io/github/actions/workflow/status/Gaurav14cs17/FlashVision/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/FlashVision/FlashVision/actions"><img src="https://img.shields.io/github/actions/workflow/status/FlashVision/FlashVision/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="https://pypi.org/project/flashagent/"><img src="https://img.shields.io/pypi/v/flashagent?style=flat-square&color=blue" alt="PyPI"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
-  <a href="https://github.com/Gaurav14cs17/FlashVision/stargazers"><img src="https://img.shields.io/github/stars/Gaurav14cs17/FlashVision?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/FlashVision/FlashVision/stargazers"><img src="https://img.shields.io/github/stars/FlashVision/FlashVision?style=flat-square" alt="Stars"></a>
 </p>
 
 ---
 
 ## Overview
 
-**FlashAgent** is a modular, production-ready framework for building AI agents that reason, plan, use tools, and collaborate. Part of the [FlashVision](https://github.com/Gaurav14cs17/FlashVision) ecosystem.
+**FlashAgent** is a modular, production-ready framework for building AI agents that reason, plan, use tools, and collaborate. Part of the [FlashVision](https://github.com/FlashVision/FlashVision) ecosystem.
 
 ### Key Features
 
@@ -59,7 +59,7 @@
 ### From source (recommended for development)
 
 ```bash
-git clone https://github.com/Gaurav14cs17/FlashVision.git
+git clone https://github.com/FlashVision/FlashVision.git
 cd FlashVision/FlashAgent
 pip install -e ".[all,dev]"
 ```
@@ -193,8 +193,8 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 ```bibtex
 @software{flashagent2026,
   title={FlashAgent: Production-grade Agentic AI Framework},
-  author={Gaurav14cs17},
+  author={FlashVision},
   year={2026},
-  url={https://github.com/Gaurav14cs17/FlashVision/tree/main/FlashAgent}
+  url={https://github.com/FlashVision/FlashVision/tree/main/FlashAgent}
 }
 ```

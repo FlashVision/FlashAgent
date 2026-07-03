@@ -30,4 +30,4 @@ FlashAgent provides the building blocks for creating intelligent AI agents that 
 
 ## Part of FlashVision
 
-FlashAgent is part of the [FlashVision](https://github.com/Gaurav14cs17/FlashVision) ecosystem, which includes modules for detection, segmentation, VLMs, diffusion, and more.
+FlashAgent is part of the [FlashVision](https://github.com/FlashVision/FlashVision) ecosystem, which includes modules for detection, segmentation, VLMs, diffusion, and more.

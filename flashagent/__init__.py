@@ -4,7 +4,7 @@ Multi-agent orchestration, tool-calling, memory, and planning for LLM-powered ag
 """
 
 __version__ = "1.0.0"
-__author__ = "Gaurav14cs17"
+__author__ = "FlashVision"
 
 from flashagent.analytics.benchmark import Benchmark
 from flashagent.analytics.cost_tracker import CostTracker

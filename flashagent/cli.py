@@ -16,7 +16,7 @@ def cmd_version(args: argparse.Namespace) -> None:
     """Print version information."""
     print(f"FlashAgent v{get_version()}")
     print("Production-grade Agentic AI Framework")
-    print("https://github.com/Gaurav14cs17/FlashVision")
+    print("https://github.com/FlashVision/FlashVision")
 
 
 def cmd_settings(args: argparse.Namespace) -> None:

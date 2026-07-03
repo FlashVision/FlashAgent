@@ -10,7 +10,7 @@
 ### From source (recommended)
 
 ```bash
-git clone https://github.com/Gaurav14cs17/FlashVision.git
+git clone https://github.com/FlashVision/FlashVision.git
 cd FlashVision/FlashAgent
 pip install -e ".[all,dev]"
 ```
